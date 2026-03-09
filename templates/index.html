@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nebula Finance Chatbot</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">N</div>
+                <span>Nebula Finance</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-view="chat">
+                    <span class="nav-icon">💬</span>
+                    Chat
+                </a>
+                <a href="#" class="nav-item" data-view="dashboard">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-item" data-view="expenses">
+                    <span class="nav-icon">💰</span>
+                    All Expenses
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="quick-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Today</span>
+                        <span class="stat-value" id="today-total">$0.00</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">This Month</span>
+                        <span class="stat-value" id="month-total">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chat View -->
+            <div class="view chat-view active" id="chat-view">
+                <div class="chat-header">
+                    <h1>AI Finance Assistant</h1>
+                    <p>Chat naturally to manage your expenses</p>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message bot-message">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <p>Hello! I'm your AI Finance Assistant. I can help you:</p>
+                                <ul>
+                                    <li>💰 Add expenses - just tell me what you spent</li>
+                                    <li>📊 View your expenses</li>
+                                    <li>📈 Get spending insights</li>
+                                    <li>💵 Check your totals</li>
+                                </ul>
+                                <p>Try saying something like: <em>"Spent $50 on groceries yesterday"</em></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-area">
+                        <div class="quick-actions">
+                            <button class="quick-btn" onclick="sendQuickMessage('Show my expenses')">📊 Expenses</button>
+                            <button class="quick-btn" onclick="sendQuickMessage('How much did I spend this month?')">💵 Total</button>
+                            <button class="quick-btn" onclick="sendQuickMessage('Analyze my spending')">📈 Insights</button>
+                            <button class="quick-btn" onclick="sendQuickMessage('help')">❓ Help</button>
+                        </div>
+                        <div class="input-wrapper">
+                            <input type="text" id="chat-input" placeholder="Type your message..." autocomplete="off">
+                            <button id="send-btn" onclick="sendMessage()">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard View -->
+            <div class="view dashboard-view" id="dashboard-view">
+                <div class="dashboard-header">
+                    <h1>Financial Dashboard</h1>
+                    <p>Your spending overview at a glance</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <h3>Total Spending</h3>
+                            <p class="stat-amount" id="total-spending">$0.00</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <h3>This Month</h3>
+                            <p class="stat-amount" id="month-spending">$0.00</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-info">
+                            <h3>Today</h3>
+                            <p class="stat-amount" id="today-spending">$0.00</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-info">
+                            <h3>Total Expenses</h3>
+                            <p class="stat-amount" id="expense-count">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="charts-section">
+                    <div class="chart-card">
+                        <h3>Spending by Category</h3>
+                        <div class="category-chart" id="category-chart">
+                            <p class="no-data">Add some expenses to see your spending breakdown</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3>Monthly Trends</h3>
+                        <div class="trends-chart" id="trends-chart">
+                            <p class="no-data">Add expenses to see your spending trends</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Expenses View -->
+            <div class="view expenses-view" id="expenses-view">
+                <div class="expenses-header">
+                    <h1>All Expenses</h1>
+                    <p>View and manage your expense history</p>
+                </div>
+                
+                <div class="expenses-list" id="expenses-list">
+                    <p class="no-data">No expenses recorded yet. Start by adding some expenses through the chat!</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+
